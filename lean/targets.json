@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065347-832B-byun-poznanovic-glasby-paseman-unimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $m$ and $\\ell$ and a positive real number $a$, define the sequence\n\n$$\nR_{m,\\ell,a}(r)\n=\\frac{\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}\n       {\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\n\\qquad r=0,1,\\ldots,m.\n$$\n\nConjecture 1.1(a) asserts that for every such $m$, $\\ell$, and $a$, this sequence is unimodal. In other words, there is an index $k\\in\\{0,\\ldots,m\\}$ such that\n\n$$\nR_{m,\\ell,a}(0)\\le\\cdots\\le R_{m,\\ell,a}(k)\n\\ge\\cdots\\ge R_{m,\\ell,a}(m).\n$$",
+          "title": "Byun–Poznanović Conjecture 1.1(a) on unimodality of generalized Glasby–Paseman sequences",
+          "value": "The powered ratio extends the weighted binomial sums at $\\ell=1$. The conjecture asks whether the single-peak shape persists for all positive real weights and positive integer powers."
+        },
+        "zh": {
+          "statement": "设 $m$ 和 $\\ell$ 为正整数，$a$ 为正实数。定义数列\n\n$$\nR_{m,\\ell,a}(r)\n=\\frac{\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}\n       {\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\n\\qquad r=0,1,\\ldots,m.\n$$\n\n猜想 1.1(a) 断言，对每组这样的 $m$、$\\ell$ 和 $a$，该数列都具有单峰性，即存在下标 $k\\in\\{0,\\ldots,m\\}$，使得\n\n$$\nR_{m,\\ell,a}(0)\\le\\cdots\\le R_{m,\\ell,a}(k)\n\\ge\\cdots\\ge R_{m,\\ell,a}(m).\n$$",
+          "title": "广义 Glasby–Paseman 数列的单峰性（Byun–Poznanović 猜想 1.1(a)）",
+          "value": "这一幂和比值推广了 $\\ell=1$ 时的加权二项式部分和。猜想考察这种单峰形状是否对所有正实数权重和正整数幂次都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seok Hyun Byun",
+          "Svetlana Poznanović"
+        ],
+        "locator": "arXiv:2604.14639v1, §1, p. 2, equation (1.4) and Conjecture 1.1(a). The definition of unimodality is in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Seok Hyun Byun and Svetlana Poznanović posed the general conjecture in 2026. They credit Glasby and Paseman [6] for unimodality at $\\ell=a=1$ and their own earlier work [4] for $\\ell=1$ and positive integral $a$. Their Theorem 1.2(a) proves the case $(\\ell,a)=(2,1)$ for $m\\ge 2$, with $m=1$ covered by footnote 2.",
+        "revision": "346cd0927e9b715795864a0d7029d9550337e563",
+        "sha256": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96"
+      },
+      "state": "preparing",
+      "target_digest": "ce5da21c8b7d05ef70b6a5790144c3caced90f53c05bd0e4e324e70b25c784bb"
+    }
+  }
 }
