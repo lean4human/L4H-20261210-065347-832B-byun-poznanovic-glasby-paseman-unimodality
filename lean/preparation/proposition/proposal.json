@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $m$ and $\\ell$ and a positive real number $a$, define the sequence",
+      "id": "positive-parameters",
+      "lean_fragment": "  ∀ (m ell : ℕ) (a : ℝ), 0 < m → 0 < ell → 0 < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR_{m,\\ell,a}(r)\n=\\frac{\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}\n       {\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\n\\qquad r=0,1,\\ldots,m.\n$$",
+      "id": "powered-ratio",
+      "lean_fragment": "noncomputable def ByunPoznanovicPoweredRatio.powerSum (n r ell : ℕ) (a : ℝ) : ℝ :=\n  (Finset.range (r + 1)).sum fun i => ((Nat.choose n i : ℝ) * a ^ i) ^ ell\n\n/-- Equation (1.4), with the complete row r in the denominator. -/\nnoncomputable def ByunPoznanovicPoweredRatio.ratio (m ell : ℕ) (a : ℝ) (r : ℕ) : ℝ :=\n  ByunPoznanovicPoweredRatio.powerSum m r ell a /\n    ByunPoznanovicPoweredRatio.powerSum r r ell a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 1.1(a) asserts that for every such $m$, $\\ell$, and $a$, this sequence is unimodal. In other words, there is an index $k\\in\\{0,\\ldots,m\\}$ such that\n\n$$\nR_{m,\\ell,a}(0)\\le\\cdots\\le R_{m,\\ell,a}(k)\n\\ge\\cdots\\ge R_{m,\\ell,a}(m).\n$$",
+      "id": "weak-unimodality",
+      "lean_fragment": "    let R := ByunPoznanovicPoweredRatio.ratio m ell a\n    ∃ k : ℕ, k ≤ m ∧\n      (∀ r : ℕ, r < k → R r ≤ R (r + 1)) ∧\n      (∀ r : ℕ, k ≤ r → r < m → R (r + 1) ≤ R r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $r$ runs through all integers from $0$ to $m$. For $a>0$, all denominator terms are positive, with the $i=0$ term equal to $1$. The inequalities on both sides of the peak are weak.",
+      "id": "index-and-denominator",
+      "lean_fragment": "  (Finset.range (r + 1)).sum fun i => ((Nat.choose n i : ℝ) * a ^ i) ^ ell\n\n/-- Equation (1.4), with the complete row r in the denominator. -/\nnoncomputable def ByunPoznanovicPoweredRatio.ratio (m ell : ℕ) (a : ℝ) (r : ℕ) : ℝ :=\n  ByunPoznanovicPoweredRatio.powerSum m r ell a /\n    ByunPoznanovicPoweredRatio.powerSum r r ell a\n\n/-- Conjecture 1.1(a) of arXiv:2604.14639v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m ell : ℕ) (a : ℝ), 0 < m → 0 < ell → 0 < a →\n    let R := ByunPoznanovicPoweredRatio.ratio m ell a\n    ∃ k : ℕ, k ≤ m ∧\n      (∀ r : ℕ, r < k → R r ≤ R (r + 1)) ∧\n      (∀ r : ℕ, k ≤ r → r < m → R (r + 1) ≤ R r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-346cd0927e9b715795864a0d7029d9550337e563",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition registers the whole conjecture. It defines the two real-valued powered sums and expresses weak unimodality by adjacent inequalities on both sides of an existential peak.",
+      "credit": "Seok Hyun Byun and Svetlana Poznanović posed the general conjecture in arXiv:2604.14639v1. Their introduction credits Glasby and Paseman [6] for the first power and weight one. Byun and Poznanović [4] treat the first power and positive integral weights for m at least two. Theorem 1.2(a) gives the second-power unit-weight case for m at least two. Footnote 2 records the trivial m = 1 case.",
+      "motivation": "The ratio extends the weighted binomial partial sums by raising each weighted term to a positive integer power. Conjecture 1.1(a) asks whether the finite sequence retains a weak single peak for every positive real weight.",
+      "statement": "For positive integers $m$ and $\\ell$ and a positive real number $a$, define the sequence\n\n$$\nR_{m,\\ell,a}(r)\n=\\frac{\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}\n       {\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\n\\qquad r=0,1,\\ldots,m.\n$$\n\nConjecture 1.1(a) asserts that for every such $m$, $\\ell$, and $a$, this sequence is unimodal. In other words, there is an index $k\\in\\{0,\\ldots,m\\}$ such that\n\n$$\nR_{m,\\ell,a}(0)\\le\\cdots\\le R_{m,\\ell,a}(k)\n\\ge\\cdots\\ge R_{m,\\ell,a}(m).\n$$",
+      "title": "Byun–Poznanović Conjecture 1.1(a) on unimodality of generalized Glasby–Paseman sequences"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题登记了完整的 1.1(a)。它分别定义实数分子和分母的幂和，并用峰下标两侧的相邻弱不等式刻画单峰性。",
+      "credit": "Seok Hyun Byun 与 Svetlana Poznanović 在 arXiv:2604.14639v1 提出一般猜想。文献 [6] 中的 Glasby 与 Paseman 证明了一次幂且权重为一的情形。文献 [4] 中的 Byun 与 Poznanović 处理了一次幂、正整数权重及行号至少为二的情形。本篇定理 1.2(a) 处理二次幂且权重为一的情形。定理限于行号至少为二，行号为一的平凡情形见脚注 2。",
+      "motivation": "这一比值把加权二项式部分和推广到逐项取正整数次幂的情形。猜想 1.1(a) 问每个正实数权重下所得有限数列是否仍具有弱单峰性。",
+      "statement": "设 $m$ 和 $\\ell$ 为正整数，$a$ 为正实数。定义数列\n\n$$\nR_{m,\\ell,a}(r)\n=\\frac{\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{m}{i}a^i\\bigr)^\\ell}\n       {\\displaystyle\\sum_{i=0}^{r}\\bigl(\\binom{r}{i}a^i\\bigr)^\\ell},\n\\qquad r=0,1,\\ldots,m.\n$$\n\n猜想 1.1(a) 断言，对每组这样的 $m$、$\\ell$ 和 $a$，该数列都具有单峰性，即存在下标 $k\\in\\{0,\\ldots,m\\}$，使得\n\n$$\nR_{m,\\ell,a}(0)\\le\\cdots\\le R_{m,\\ell,a}(k)\n\\ge\\cdots\\ge R_{m,\\ell,a}(m).\n$$",
+      "title": "广义 Glasby–Paseman 数列的单峰性（Byun–Poznanović 猜想 1.1(a)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065347-832B-byun-poznanovic-glasby-paseman-unimodality",
+  "review_scope": {
+    "boundary_cases": "At r = 0 the two sums equal one. At r = m they coincide and have positive denominator. When m = 1 both entries equal one. The peak may lie at either endpoint and an empty side has no adjacent comparisons.",
+    "correspondence": {
+      "conclusion": "For each positive parameter triple there is a natural peak at most m. The sequence is weakly increasing up to that peak and weakly decreasing from it through m.",
+      "correspondence": "The frozen range of r + 1 enumerates precisely the indices zero through r. Natural-number bounds in the two adjacent-inequality clauses include both endpoints of the source sequence.",
+      "definitions": "The term indexed by i is the binomial coefficient in the chosen row multiplied by a to the power i, then raised to ell. The inclusive sum through r uses row m above and row r below.",
+      "hypotheses": "The outer quantifiers range over natural m and ell and real a, with independent strict positivity conditions. The finite sequence uses integer indices from zero through m.",
+      "reviewer": "site-review-IIdcL_zf_-yMVgv68MUNIC7QWduyLe4SIuSYgbFZ7yw",
+      "scope": "The complete target is the all-parameter unimodality of clause (a). The formal numbering on page 2 governs the attribution. Clauses (b), (c), and (d) concern eventual log-concavity, the location of a unique maximum, and maximum asymptotics, respectively.",
+      "source_statement": "The frozen README transcribes Eq. (1.4) and Conjecture 1.1(a) from the formal statement on PDF page 2. Weak unimodality is defined on PDF page 1."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib for natural binomial coefficients, finite sums, real arithmetic, and order. The proposition itself does not invoke any previously proved case or result about the maximum.",
+    "domains": "The row, power and indices are natural numbers, with m and ell positive. The weight, sums, and quotient are real numbers.",
+    "nonvacuity": "Every admissible parameter triple determines a sequence with m + 1 entries. For each denominator term the binomial coefficient in row r and the weight power are positive. The term at i = 0 is one.",
+    "preparer": "site-publication-346cd0927e9b715795864a0d7029d9550337e563",
+    "reviewer": "site-review-IIdcL_zf_-yMVgv68MUNIC7QWduyLe4SIuSYgbFZ7yw",
+    "source_sha256": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96",
+    "target_digest": "ce5da21c8b7d05ef70b6a5790144c3caced90f53c05bd0e4e324e70b25c784bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seok Hyun Byun",
+      "Svetlana Poznanović"
+    ],
+    "locator": "arXiv:2604.14639v1, §1, p. 2, equation (1.4) and Conjecture 1.1(a). The definition of unimodality is in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Seok Hyun Byun and Svetlana Poznanović posed the general conjecture in 2026. They credit Glasby and Paseman [6] for unimodality at $\\ell=a=1$ and their own earlier work [4] for $\\ell=1$ and positive integral $a$. Their Theorem 1.2(a) proves the case $(\\ell,a)=(2,1)$ for $m\\ge 2$, with $m=1$ covered by footnote 2.",
+    "revision": "346cd0927e9b715795864a0d7029d9550337e563",
+    "sha256": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96"
+  },
+  "source_digest": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96",
+  "sources": {
+    "README.md": {
+      "sha256": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The sum of the powered, weighted binomial terms in row n through index r. -/\nnoncomputable def ByunPoznanovicPoweredRatio.powerSum (n r ell : ℕ) (a : ℝ) : ℝ :=\n  (Finset.range (r + 1)).sum fun i => ((Nat.choose n i : ℝ) * a ^ i) ^ ell\n\n/-- Equation (1.4), with the complete row r in the denominator. -/\nnoncomputable def ByunPoznanovicPoweredRatio.ratio (m ell : ℕ) (a : ℝ) (r : ℕ) : ℝ :=\n  ByunPoznanovicPoweredRatio.powerSum m r ell a /\n    ByunPoznanovicPoweredRatio.powerSum r r ell a\n\n/-- Conjecture 1.1(a) of arXiv:2604.14639v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m ell : ℕ) (a : ℝ), 0 < m → 0 < ell → 0 < a →\n    let R := ByunPoznanovicPoweredRatio.ratio m ell a\n    ∃ k : ℕ, k ≤ m ∧\n      (∀ r : ℕ, r < k → R r ≤ R (r + 1)) ∧\n      (∀ r : ℕ, k ≤ r → r < m → R (r + 1) ≤ R r)\n",
+    "state": "preparing",
+    "target_digest": "ce5da21c8b7d05ef70b6a5790144c3caced90f53c05bd0e4e324e70b25c784bb"
+  },
+  "target_id": "proposition"
+}

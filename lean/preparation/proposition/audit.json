@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive integers include m = 1 and ell = 1. Zero row, zero power, and zero weight lie outside the stated parameter domain.",
+      "clause": "positive-parameters",
+      "conclusion": "After the three premises, the goal is the weak unimodality of the corresponding finite ratio sequence.",
+      "definitions": "The Lean natural-number variables m and ell model the row number and power, and a has real type.",
+      "dependencies": "Natural and real order come from Mathlib. The positivity statements are explicit implications in the frozen target.",
+      "hypotheses": "The premises 0 < m, 0 < ell, and 0 < a impose exactly the strict positivity stated in the frozen README.",
+      "nonvacuity": "The triple m = 1, ell = 1, and a = 1 satisfies all three strict premises. Nonintegral positive weights are admitted as well.",
+      "quantifiers": "The universal quantifiers choose m, ell, and a before the existential peak, as in the source for every positive triple.",
+      "scope_and_credit": "The full positive-parameter domain comes from Byun and Poznanović, page 2, Eq. (1.4) and Conjecture 1.1(a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the sums each contain only their unit term. At r = m their row arguments agree, so the ratio is again one.",
+      "clause": "powered-ratio",
+      "conclusion": "Dividing the row-m prefix sum by the full row-r sum gives exactly the value of Eq. (1.4) at r.",
+      "definitions": "The real cast of Nat.choose is multiplied by a to the power i before raising the product to ell. The two powerSum calls use rows m and r, respectively.",
+      "dependencies": "Finset.range (r + 1), Nat.choose, the cast to real numbers, and real exponentiation by naturals implement the source power sum.",
+      "hypotheses": "The equation is used under the outer positive parameter assumptions and at sequence indices satisfying zero at most r at most m.",
+      "nonvacuity": "For every sequence index the denominator contains the positive unit term and every other summand is positive, so the real quotient is defined in the ordinary mathematical sense.",
+      "quantifiers": "Both sums for a given r use the same inclusive range of i from zero through r within the sequence domain.",
+      "scope_and_credit": "Equation (1.4) is the two-parameter generalization introduced by Byun and Poznanović on page 2. The same definition is shared across the four clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the ascending range is empty. At k = m the descending range is empty. Equality is permitted in either range, including a plateau at the peak.",
+      "clause": "weak-unimodality",
+      "conclusion": "The ascending clause is R r ≤ R (r + 1). The descending clause is R (r + 1) ≤ R r. These are the directions shown in the README.",
+      "definitions": "Weak unimodality in the source means a chain of weak increases followed by weak decreases. Each half-chain is equivalent to the adjacent inequalities by transitivity.",
+      "dependencies": "The adjacent-order formulation relies on the transitivity of real weak order to recover the finite chains in the source.",
+      "hypotheses": "The ascending comparisons require r < k and use k at most m. The descending comparisons require k at most r and r < m.",
+      "nonvacuity": "For positive m each k in the allowed interval supplies m comparisons in total. For m = 1 the equality of both entries satisfies its sole comparison.",
+      "quantifiers": "Each admissible parameter triple gets an existential natural k with k at most m. The adjacent inequalities are universal on their respective ranges.",
+      "scope_and_credit": "The direction is the positive assertion in Conjecture 1.1(a), using the definition on page 1. The formal statement on page 2 is the numbered source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index m is included as the last value, reached by an adjacent comparison at r = m - 1. No comparison evaluates the ratio past that index.",
+      "clause": "index-and-denominator",
+      "conclusion": "The denominator facts and index bounds in the assumptions paragraph justify the real division and give the precise range of the two weak inequality clauses.",
+      "definitions": "The denominator uses powerSum with row and upper limit both r. Its unit term comes from Nat.choose r 0 = 1 and the zero power of a.",
+      "dependencies": "The denominator observation uses elementary binomial and power identities. It is a consequence of the source assumptions and the definitions already present in Target.lean.",
+      "hypotheses": "Positivity of a and positivity of the binomial coefficients in row r for i at most r imply positivity of each powered denominator term.",
+      "nonvacuity": "The inclusive finite sum always contains i = 0, including at r = 0. The denominator is therefore strictly positive throughout the finite sequence.",
+      "quantifiers": "A natural r starts at zero. The split at k covers exactly the adjacent pairs with r < m, for each allowed choice of k.",
+      "scope_and_credit": "The assumptions paragraph makes explicit the index bounds and positivity implicit in Eq. (1.4), and the weak inequalities of the authors’ page 1 definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "888c9d16d76e6a1f8b688246da181a94acef7fba466a2901f757a84065b86943",
+  "repository": "lean4human/L4H-20261210-065347-832B-byun-poznanovic-glasby-paseman-unimodality",
+  "reviewer_operation": "site-review-IIdcL_zf_-yMVgv68MUNIC7QWduyLe4SIuSYgbFZ7yw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the positive parameter domains, the full weighted power-sum ratio with endpoints, the finite index and denominator facts, and the exact weak unimodality claim. The frozen README reproduces Eq. (1.4) and the full quantification of Conjecture 1.1(a), and the frozen Lean target registers the same positive assertion. The formal list on page 2 supplies the clause label. The other numbered clauses and the observations in Section 4 have separate mathematical conclusions.",
+  "source_digest": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96",
+  "target_id": "proposition"
+}
