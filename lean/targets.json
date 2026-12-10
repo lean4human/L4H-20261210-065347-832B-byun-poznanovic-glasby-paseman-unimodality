@@ -24,6 +24,30 @@
           "value": "这一幂和比值推广了 $\\ell=1$ 时的加权二项式部分和。猜想考察这种单峰形状是否对所有正实数权重和正整数幂次都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "At r = 0 the two sums equal one. At r = m they coincide and have positive denominator. When m = 1 both entries equal one. The peak may lie at either endpoint and an empty side has no adjacent comparisons.",
+        "correspondence": {
+          "conclusion": "For each positive parameter triple there is a natural peak at most m. The sequence is weakly increasing up to that peak and weakly decreasing from it through m.",
+          "correspondence": "The frozen range of r + 1 enumerates precisely the indices zero through r. Natural-number bounds in the two adjacent-inequality clauses include both endpoints of the source sequence.",
+          "definitions": "The term indexed by i is the binomial coefficient in the chosen row multiplied by a to the power i, then raised to ell. The inclusive sum through r uses row m above and row r below.",
+          "hypotheses": "The outer quantifiers range over natural m and ell and real a, with independent strict positivity conditions. The finite sequence uses integer indices from zero through m.",
+          "reviewer": "site-review-IIdcL_zf_-yMVgv68MUNIC7QWduyLe4SIuSYgbFZ7yw",
+          "scope": "The complete target is the all-parameter unimodality of clause (a). The formal numbering on page 2 governs the attribution. Clauses (b), (c), and (d) concern eventual log-concavity, the location of a unique maximum, and maximum asymptotics, respectively.",
+          "source_statement": "The frozen README transcribes Eq. (1.4) and Conjecture 1.1(a) from the formal statement on PDF page 2. Weak unimodality is defined on PDF page 1."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib for natural binomial coefficients, finite sums, real arithmetic, and order. The proposition itself does not invoke any previously proved case or result about the maximum.",
+        "domains": "The row, power and indices are natural numbers, with m and ell positive. The weight, sums, and quotient are real numbers.",
+        "evidence": {
+          "audit_sha256": "c85ba9d99e1e4136fe4d74a13d7b9d9909a9b9f3c61c4796a52695407620554c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "888c9d16d76e6a1f8b688246da181a94acef7fba466a2901f757a84065b86943"
+        },
+        "nonvacuity": "Every admissible parameter triple determines a sequence with m + 1 entries. For each denominator term the binomial coefficient in row r and the weight power are positive. The term at i = 0 is one.",
+        "preparer": "site-publication-346cd0927e9b715795864a0d7029d9550337e563",
+        "reviewer": "site-review-IIdcL_zf_-yMVgv68MUNIC7QWduyLe4SIuSYgbFZ7yw",
+        "source_sha256": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96",
+        "target_digest": "ce5da21c8b7d05ef70b6a5790144c3caced90f53c05bd0e4e324e70b25c784bb"
+      },
       "source": {
         "authors": [
           "Seok Hyun Byun",
@@ -35,7 +59,7 @@
         "revision": "346cd0927e9b715795864a0d7029d9550337e563",
         "sha256": "89fde44f646e3180141f97e066ffe46c9e20e60c8f606324240ccc31dbc29e96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce5da21c8b7d05ef70b6a5790144c3caced90f53c05bd0e4e324e70b25c784bb"
     }
   }
